@@ -1,0 +1,31 @@
+identity:
+  author: arabybot
+  name: arabybot
+  label:
+    en_US: ArabyBot WhatsApp
+  description:
+    en_US: Send WhatsApp messages from your own business number, check delivery and validate Arab phone numbers.
+  icon: icon.png
+  tags:
+    - business
+    - social
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: ArabyBot send key
+    placeholder:
+      en_US: abk_...
+    help:
+      en_US: In your ArabyBot dashboard, open Developer tools and create a send key.
+    url: https://arabybot.com/guides/whatsapp-send-api-reference?lang=en
+tools:
+  - tools/send_template.yaml
+  - tools/send_text.yaml
+  - tools/message_status.yaml
+  - tools/list_templates.yaml
+  - tools/check_phone_number.yaml
+extra:
+  python:
+    source: provider/arabybot.py

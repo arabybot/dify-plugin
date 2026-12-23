@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: arabybot
+name: arabybot
+label:
+  en_US: ArabyBot WhatsApp
+description:
+  en_US: Send WhatsApp messages from your own business number through the official WhatsApp Business API. Send approved templates and replies, check delivery, list templates, and validate Arab phone numbers.
+icon: icon.png
+repo: https://github.com/arabybot/dify-plugin
+contact: support@arabybot.com
+tags:
+  - business
+  - social
+resource:
+  memory: 268435456
+  permission: {}
+network:
+  domains:
+    - app.arabybot.com
+    - arabybot.com
+plugins:
+  tools:
+    - provider/arabybot.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-23T06:00:00Z
+privacy: PRIVACY.md
+verified: false

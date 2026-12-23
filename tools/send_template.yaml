@@ -1,0 +1,85 @@
+identity:
+  name: send_template
+  author: arabybot
+  label:
+    en_US: "Send Template"
+description:
+  human:
+    en_US: "Send an approved WhatsApp template to one person. This is the way to start a conversation."
+  llm: "Send one approved WhatsApp template message to one phone number. Use it to start a conversation or when more than 24 hours have passed since the person last wrote. Call list_templates first to learn the template names, languages and variables."
+parameters:
+  - name: to
+    type: string
+    required: true
+    label:
+      en_US: "To"
+    human_description:
+      en_US: "The WhatsApp number that receives the message, with its country code, digits only. Example: 201012345678."
+    llm_description: "Recipient phone number with country code, digits only, for example 201012345678."
+    form: llm
+  - name: template
+    type: string
+    required: true
+    label:
+      en_US: "Template"
+    human_description:
+      en_US: "The template name as it is in WhatsApp."
+    llm_description: "Exact template name from list_templates."
+    form: llm
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: "Language"
+    human_description:
+      en_US: "The template language, such as ar or en."
+    llm_description: "Template language code, such as ar or en."
+    form: llm
+  - name: variables
+    type: string
+    required: false
+    label:
+      en_US: "Variables"
+    human_description:
+      en_US: "The values of the template body: a JSON list by order, such as [\"Mona\", \"1042\"], or a JSON object by name."
+    llm_description: "Body values as a JSON list in order, for example [\"Mona\", \"1042\"], or a JSON object when the variables have names."
+    form: llm
+  - name: header
+    type: string
+    required: false
+    label:
+      en_US: "Header"
+    human_description:
+      en_US: "The header value: the link of an image, video or document, or the text of its variable."
+    llm_description: "Header value: a public link to an image, video or document, or the text of the header variable."
+    form: llm
+  - name: buttons
+    type: string
+    required: false
+    label:
+      en_US: "Buttons"
+    human_description:
+      en_US: "The values of the variable buttons, as a JSON list."
+    llm_description: "Values of the variable buttons as a JSON list."
+    form: llm
+  - name: reference
+    type: string
+    required: false
+    label:
+      en_US: "Reference"
+    human_description:
+      en_US: "Your own id for this message, up to 100 characters. The same reference is never sent twice."
+    llm_description: "A unique id for this message, such as order-1042-shipped. Repeating it does not send again."
+    form: llm
+  - name: from
+    type: string
+    required: false
+    label:
+      en_US: "From"
+    human_description:
+      en_US: "The number to send from, when the account has more than one. Empty means the default number."
+    llm_description: "Sender number, only when the account has several. Leave empty otherwise."
+    form: form
+extra:
+  python:
+    source: tools/send_template.py

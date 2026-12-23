@@ -1,0 +1,22 @@
+identity:
+  name: list_templates
+  author: arabybot
+  label:
+    en_US: "List Templates"
+description:
+  human:
+    en_US: "List the WhatsApp templates of your account with their language, status and body."
+  llm: "List the account's WhatsApp templates: name, language, approval status, body and variables."
+parameters:
+  - name: from
+    type: string
+    required: false
+    label:
+      en_US: "From"
+    human_description:
+      en_US: "The number to send from, when the account has more than one. Empty means the default number."
+    llm_description: "Sender number, only when the account has several. Leave empty otherwise."
+    form: form
+extra:
+  python:
+    source: tools/list_templates.py

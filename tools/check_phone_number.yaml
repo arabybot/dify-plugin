@@ -1,0 +1,31 @@
+identity:
+  name: check_phone_number
+  author: arabybot
+  label:
+    en_US: "Check Phone Number"
+description:
+  human:
+    en_US: "Validate and format a phone number from 22 Arab countries and find its network. Free, and it sends no key."
+  llm: "Validate a phone number of an Arab country and return its international form, country, type and network. Accepts local forms and Arabic digits."
+parameters:
+  - name: number
+    type: string
+    required: true
+    label:
+      en_US: "Number"
+    human_description:
+      en_US: "The number in any form: local, with 00 or +, with Arabic digits."
+    llm_description: "The phone number as the person wrote it."
+    form: llm
+  - name: country
+    type: string
+    required: false
+    label:
+      en_US: "Country"
+    human_description:
+      en_US: "Two-letter country code for a number written without its country code, such as EG."
+    llm_description: "Two-letter country code, needed only when the number has no country code, for example EG or SA."
+    form: llm
+extra:
+  python:
+    source: tools/check_phone_number.py

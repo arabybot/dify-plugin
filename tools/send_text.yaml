@@ -1,0 +1,49 @@
+identity:
+  name: send_text
+  author: arabybot
+  label:
+    en_US: "Send Text"
+description:
+  human:
+    en_US: "Send a free text to a person who wrote to you in the last 24 hours."
+  llm: "Send a plain WhatsApp text to one phone number. It works only within 24 hours of the person's last message; otherwise use send_template."
+parameters:
+  - name: to
+    type: string
+    required: true
+    label:
+      en_US: "To"
+    human_description:
+      en_US: "The WhatsApp number that receives the message, with its country code, digits only. Example: 201012345678."
+    llm_description: "Recipient phone number with country code, digits only, for example 201012345678."
+    form: llm
+  - name: text
+    type: string
+    required: true
+    label:
+      en_US: "Text"
+    human_description:
+      en_US: "The message, up to 4,096 characters."
+    llm_description: "The message text, up to 4096 characters."
+    form: llm
+  - name: reference
+    type: string
+    required: false
+    label:
+      en_US: "Reference"
+    human_description:
+      en_US: "Your own id for this message, up to 100 characters. The same reference is never sent twice."
+    llm_description: "A unique id for this message, such as order-1042-shipped. Repeating it does not send again."
+    form: llm
+  - name: from
+    type: string
+    required: false
+    label:
+      en_US: "From"
+    human_description:
+      en_US: "The number to send from, when the account has more than one. Empty means the default number."
+    llm_description: "Sender number, only when the account has several. Leave empty otherwise."
+    form: form
+extra:
+  python:
+    source: tools/send_text.py

@@ -1,0 +1,22 @@
+identity:
+  name: message_status
+  author: arabybot
+  label:
+    en_US: "Message Status"
+description:
+  human:
+    en_US: "See whether a message was accepted, delivered, read or failed, and why it failed."
+  llm: "Get the state of a message sent earlier: accepted, queued, sent, delivered, read or failed with its reason."
+parameters:
+  - name: message_id
+    type: string
+    required: true
+    label:
+      en_US: "Message id"
+    human_description:
+      en_US: "The id that Send Template or Send Text returned."
+    llm_description: "The numeric id returned by send_template or send_text."
+    form: llm
+extra:
+  python:
+    source: tools/message_status.py
