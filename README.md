@@ -44,12 +44,13 @@ Set a reference on every message that matters. ArabyBot never sends the same ref
 a workflow that runs again does not write to the person again. If WhatsApp does not confirm a
 message, the tool says so and gives you its id to check instead of sending it a second time.
 
-Send only to people who agreed to hear from you. Meta charges for template messages.
+Send only to people who agreed to hear from you. Meta sets a price for each template message.
 
 ## Connection requirements
 
 - Outbound HTTPS to `app.arabybot.com` for sending, and to `arabybot.com` for the number check.
-- An ArabyBot send key. Up to 600 calls a minute for each key. Delete the key in the dashboard at any time.
+- An ArabyBot send key, the API key of your account. Up to 600 calls a minute for each key. Delete it in
+  the dashboard at any time.
 
 ## More
 
