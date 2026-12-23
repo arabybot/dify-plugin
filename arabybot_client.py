@@ -25,12 +25,11 @@ class _StayOnHost(urllib.request.HTTPRedirectHandler):
         return None
 
 
-_opener = urllib.request.build_opener(_StayOnHost())
-
-
 def _read(request: urllib.request.Request) -> tuple[int, dict[str, Any]]:
+    # Built here and not at import: the Dify SDK replaces parts of ssl when it loads.
+    opener = urllib.request.build_opener(_StayOnHost())
     try:
-        with _opener.open(request, timeout=TIMEOUT) as answer:
+        with opener.open(request, timeout=TIMEOUT) as answer:
             status, raw = answer.status, answer.read()
     except urllib.error.HTTPError as err:
         status, raw = err.code, err.read()
