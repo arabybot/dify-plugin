@@ -1,14 +1,25 @@
 # Privacy
 
-This plugin sends requests only to ArabyBot, at `https://app.arabybot.com` and `https://arabybot.com`.
+This plugin transmits personal data: the phone number of the person you write to, and the message.
+It sends requests only to ArabyBot, at `https://app.arabybot.com` and `https://arabybot.com`.
 
-- What it sends: your send key (as a Bearer header) and the values of each tool call. For a message
-  that is the recipient's phone number, the template or the text, and your reference. ArabyBot passes
-  the message to Meta's WhatsApp Business API, which delivers it.
-- Check Phone Number sends only the number and the country you typed, without your key.
-- What comes back: the id and state of your messages, your own templates, or the details of the number.
-- The plugin itself does not collect, store or log any user data. Dify stores the key as an encrypted
-  credential.
-- ArabyBot keeps your messages in your account under its privacy policy: https://arabybot.com/privacy
+## What is sent, and why
+
+- Send Template and Send Text: the recipient's phone number, the template or the text, its values, and
+  your reference. They are needed to deliver the message.
+- Message Status and List Templates: the id of a message, or nothing but your key.
+- Check Phone Number: the number and the country you typed, to validate and format it. No key is sent.
+- Your send key travels as a Bearer header with every call except Check Phone Number.
+
+## Where it goes
+
+- ArabyBot keeps your messages in your account and passes each one on for delivery:
+  https://arabybot.com/privacy
+- Meta delivers the message through the WhatsApp Business API: https://www.whatsapp.com/legal/privacy-policy
+
+## What the plugin keeps
+
+The plugin itself does not store or log any user data, and it has no analytics. Dify stores the key as
+an encrypted credential.
 
 Contact: support@arabybot.com
